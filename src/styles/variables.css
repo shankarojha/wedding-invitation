@@ -1,0 +1,28 @@
+:root {
+  --maroon: #48060d;
+  --maroon-dark: #2a0308;
+  --maroon-light: #68121c;
+  --gold: #d5a63f;
+  --gold-light: #f0d17a;
+  --gold-dark: #98702b;
+  --cream: #f5e9d1;
+  --red: #a9272d;
+  --green: #526a32;
+  --paper: var(--maroon);
+  --paper-light: var(--maroon-light);
+  --aged-paper: var(--maroon-dark);
+  --ink: var(--cream);
+  --muted: var(--gold-light);
+  --burgundy: var(--gold);
+  --sage: var(--green);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --script: "Great Vibes", cursive;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --content-width: 74rem;
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+}
