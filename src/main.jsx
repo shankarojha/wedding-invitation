@@ -5,6 +5,8 @@ import App from "./App.jsx";
 
 import "./styles/global.css";
 import "./App.css";
+import "./styles/maroon-theme.css";
+import "./styles/bengali-motifs.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

@@ -58,14 +58,15 @@ export const wedding = {
     },
   ],
   design: {
-    paper: "#F5EFE5",
-    paperLight: "#FBF8F2",
-    agedPaper: "#EAE0D1",
-    red: "#984E50",
-    burgundy: "#713C40",
-    gold: "#B49A76",
-    sage: "#87917B",
-    ink: "#423A32",
+    maroon: "#48060D",
+    maroonDark: "#2A0308",
+    maroonLight: "#68121C",
+    gold: "#D5A63F",
+    goldLight: "#F0D17A",
+    goldDark: "#98702B",
+    cream: "#F5E9D1",
+    red: "#A9272D",
+    green: "#526A32",
   },
 };
 

@@ -6,6 +6,7 @@ import SiteNav from "./components/layout/SiteNav";
 import HeroSection from "./sections/HeroSection";
 import InvitationSection from "./sections/InvitationSection";
 import TraditionsSection from "./sections/TraditionsSection";
+import SubhoDrishtiSection from "./sections/SubhoDrishtiSection";
 import CelebrationsSection from "./sections/CelebrationsSection";
 import CoupleSection from "./sections/CoupleSection";
 import VenueSection from "./sections/VenueSection";
@@ -102,6 +103,7 @@ export default function WeddingExperience() {
         <HeroSection />
         <InvitationSection />
         <TraditionsSection />
+        <SubhoDrishtiSection />
         <CelebrationsSection />
         <CoupleSection />
         <VenueSection />

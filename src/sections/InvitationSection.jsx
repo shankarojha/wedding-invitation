@@ -1,4 +1,5 @@
 import OrnamentalDivider from "../components/decorations/OrnamentalDivider";
+import { GoldBorder } from "../components/decorations/BengaliOrnaments";
 import { wedding, formatDate } from "../data/wedding";
 
 export default function InvitationSection() {
@@ -38,6 +39,7 @@ export default function InvitationSection() {
         {wedding.couple.bride.toUpperCase()} & {wedding.couple.groom.toUpperCase()}{" "}
         {"\u00b7"} {new Date(`${wedding.dates.wedding}T00:00:00Z`).getUTCFullYear()}
       </span>
+      <GoldBorder className="section-bottom-border" />
     </section>
   );
 }

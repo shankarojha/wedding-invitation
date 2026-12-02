@@ -1,9 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import EnvelopeIntro from "./sections/EnvelopeIntro";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
 import { wedding } from "./data/wedding";
+import GaneshaLoader from "./components/loader/GaneshaLoader";
 
 gsap.registerPlugin(useGSAP);
 
@@ -14,6 +15,8 @@ function App() {
   const openRef = useRef(null);
   const opening = useRef(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [loaderDone, setLoaderDone] = useState(false);
+  const finishLoader = useCallback(() => setLoaderDone(true), []);
   useSmoothScroll(isOpen);
 
   useEffect(() => {
@@ -42,10 +45,14 @@ function App() {
             { rotateX: -168, duration: 0.85, ease: "power2.inOut" },
             0.32,
           )
-          .to("[data-letter]", { y: -112, duration: 0.95, ease: "power2.out" }, 0.8)
-          .to("[data-envelope]", { y: 80, scale: 0.92, opacity: 0, duration: 0.8 }, 1.4)
-          .to(".intro-copy", { y: 20, opacity: 0, duration: 0.45 }, 1.38)
-          .to(".envelope-intro", { opacity: 0, duration: 0.65 }, 1.8);
+          .to(
+            "[data-letter]",
+            { yPercent: -100, duration: 1.35, ease: "power2.out" },
+            1.08,
+          )
+          .to("[data-envelope]", { y: 80, scale: 0.92, opacity: 0, duration: 0.8 }, 2.1)
+          .to(".intro-copy", { y: 20, opacity: 0, duration: 0.45 }, 1.85)
+          .to(".envelope-intro", { opacity: 0, duration: 0.65 }, 2.45);
       });
     },
     { scope: root, dependencies: [], revertOnUpdate: true },
@@ -56,17 +63,20 @@ function App() {
       className="site-root"
       ref={root}
       style={{
-        "--paper": wedding.design.paper,
-        "--paper-light": wedding.design.paperLight,
-        "--aged-paper": wedding.design.agedPaper,
-        "--red": wedding.design.red,
-        "--burgundy": wedding.design.burgundy,
+        "--maroon": wedding.design.maroon,
+        "--maroon-dark": wedding.design.maroonDark,
+        "--maroon-light": wedding.design.maroonLight,
         "--gold": wedding.design.gold,
-        "--sage": wedding.design.sage,
-        "--ink": wedding.design.ink,
+        "--gold-light": wedding.design.goldLight,
+        "--gold-dark": wedding.design.goldDark,
+        "--cream": wedding.design.cream,
+        "--red": wedding.design.red,
+        "--green": wedding.design.green,
+        "--ink": wedding.design.cream,
       }}
     >
-      {!isOpen && <EnvelopeIntro onOpen={() => openRef.current?.()} />}
+      {!loaderDone && <GaneshaLoader onComplete={finishLoader} />}
+      {loaderDone && !isOpen && <EnvelopeIntro onOpen={() => openRef.current?.()} />}
       <div className="site-world" inert={!isOpen} aria-hidden={!isOpen}>
         {isOpen && (
           <Suspense

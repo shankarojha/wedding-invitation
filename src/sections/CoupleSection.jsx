@@ -1,6 +1,7 @@
 import AlpanaMotif from "../components/decorations/AlpanaMotif";
 import RitualArtwork from "../components/decorations/RitualArtwork";
 import MotionLink from "../components/ui/MotionLink";
+import { GoldBorder } from "../components/decorations/BengaliOrnaments";
 import { wedding } from "../data/wedding";
 
 export default function CoupleSection() {
@@ -40,6 +41,7 @@ export default function CoupleSection() {
         </figcaption>
         <RitualArtwork motif="lotus" />
       </figure>
+      <GoldBorder className="section-bottom-border" />
     </section>
   );
 }

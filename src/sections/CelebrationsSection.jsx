@@ -1,4 +1,5 @@
 import { wedding, formatDate } from "../data/wedding";
+import { GoldBorder } from "../components/decorations/BengaliOrnaments";
 
 const celebrations = [
   {
@@ -59,6 +60,7 @@ export default function CelebrationsSection() {
         ))}
       </div>
       <p className="details-pending">More celebration details will be shared soon.</p>
+      <GoldBorder className="section-bottom-border" />
     </section>
   );
 }

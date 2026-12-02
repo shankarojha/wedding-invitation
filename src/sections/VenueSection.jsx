@@ -1,5 +1,6 @@
 import { ArrowUpRight, MapPin } from "lucide-react";
 import RitualArtwork from "../components/decorations/RitualArtwork";
+import { GoldBorder } from "../components/decorations/BengaliOrnaments";
 import { wedding } from "../data/wedding";
 
 export default function VenueSection() {
@@ -11,6 +12,7 @@ export default function VenueSection() {
         <span className="venue-horizon venue-horizon--two" />
         <RitualArtwork motif="dhunuchi" />
       </div>
+      <GoldBorder className="section-bottom-border" />
       <div className="venue-copy" data-reveal>
         <div className="section-index">
           05 <span>THE GATHERING PLACE</span>

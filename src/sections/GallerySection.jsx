@@ -1,5 +1,6 @@
 import PaanLeaf from "../components/decorations/PaanLeaf";
 import RitualArtwork from "../components/decorations/RitualArtwork";
+import { GoldBorder } from "../components/decorations/BengaliOrnaments";
 import { wedding } from "../data/wedding";
 
 const art = ["lotus", "topor", "conch", "leaf"];
@@ -40,6 +41,7 @@ export default function GallerySection() {
       <p className="gallery-note">
         These keepsake spaces are ready for photographs from the celebration.
       </p>
+      <GoldBorder className="section-bottom-border" />
     </section>
   );
 }

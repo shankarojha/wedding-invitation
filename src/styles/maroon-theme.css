@@ -1,0 +1,624 @@
+.site-root {
+  --paper: var(--maroon);
+  --paper-light: var(--maroon-light);
+  --aged-paper: var(--maroon-dark);
+  --ink: var(--cream);
+  --muted: var(--gold-light);
+  --burgundy: var(--gold);
+  --sage: var(--green);
+  background: var(--maroon);
+  color: var(--cream);
+}
+
+/* Envelope and textile treatment */
+.envelope-intro,
+.envelope-intro::backdrop {
+  background: var(--maroon-dark);
+  color: var(--cream);
+}
+.intro-wash {
+  background:
+    radial-gradient(ellipse at 50% 39%, rgba(104, 18, 28, 0.8), transparent 58%),
+    linear-gradient(145deg, rgba(42, 3, 8, 0.32), transparent 48%, rgba(42, 3, 8, 0.7));
+}
+.intro-wash::after,
+.loader-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  opacity: 0.14;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+.intro-alpana {
+  color: var(--gold);
+  opacity: 0.19;
+}
+.intro-leaf {
+  color: var(--gold-light);
+  opacity: 0.62;
+}
+.envelope-stage {
+  filter: drop-shadow(0 28px 38px rgba(0, 0, 0, 0.5));
+}
+.envelope-back,
+.envelope-pocket,
+.envelope-flap {
+  border-color: rgba(240, 209, 122, 0.75);
+}
+.envelope-back {
+  background: linear-gradient(145deg, #68121c, #3c050c 80%);
+}
+.envelope-pocket {
+  background: linear-gradient(145deg, #5b0a13, #34040a);
+}
+.envelope-flap {
+  background: linear-gradient(165deg, #751722, #4b080f);
+}
+.invitation-letter {
+  border: 1px solid var(--gold);
+  background: #f5e9d1;
+  color: #48060d;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+.letter-rule {
+  border-color: rgba(152, 112, 43, 0.72);
+}
+.invitation-letter .eyebrow,
+.letter-date {
+  color: #76531d;
+}
+.letter-script,
+.invitation-letter h1 span {
+  color: #8a1420;
+}
+.ribbon {
+  background: linear-gradient(90deg, #c79632, #f0d17a 45%, #b07c24);
+  box-shadow: inset 0 0 0 1px rgba(255, 244, 197, 0.45);
+}
+.ribbon-knot {
+  border-color: #f0d17a;
+}
+.envelope-seal {
+  background: #d5a63f;
+  color: #48060d;
+}
+.open-invitation {
+  border-color: rgba(240, 209, 122, 0.78);
+  background: rgba(42, 3, 8, 0.56);
+  color: var(--gold-light);
+  transition:
+    background 220ms ease,
+    color 220ms ease;
+}
+.open-invitation:hover {
+  background: var(--gold);
+  color: var(--maroon-dark);
+}
+.intro-copy .eyebrow,
+.intro-hint {
+  color: var(--gold-light);
+}
+.envelope-overline {
+  position: absolute;
+  top: 7%;
+  margin: 0;
+  color: var(--gold-light);
+  font: 1.25rem var(--script);
+}
+.envelope-crest {
+  display: flex;
+  width: min(100%, 19rem);
+  height: clamp(3.4rem, 10vh, 5.8rem);
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  color: var(--gold-light);
+}
+.envelope-motif {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  transform-origin: 50% 85%;
+}
+.envelope-motif > svg {
+  width: 100%;
+  max-height: 100%;
+  height: auto;
+}
+.envelope-motif--topor {
+  width: 22%;
+}
+.envelope-motif--kalash {
+  width: 36%;
+  color: var(--gold);
+}
+.envelope-motif--mukut {
+  width: 34%;
+}
+.letter-bottom-border {
+  width: 75%;
+  height: 0.55rem;
+  margin-top: 0.35rem;
+}
+.envelope-bottom-border,
+.section-bottom-border {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(1rem, 2.4vw, 2rem);
+  color: var(--gold);
+}
+.envelope-bottom-border {
+  z-index: 8;
+  height: clamp(1.25rem, 3.2vw, 2.2rem);
+}
+
+/* Match the envelope palette across the long page */
+.hero-section,
+.traditions-section,
+.celebrations-section,
+.couple-section,
+.venue-section,
+.gallery-section,
+.closing-section {
+  background-color: var(--maroon);
+  color: var(--cream);
+}
+.hero-backdrop {
+  background:
+    radial-gradient(ellipse at 50% 57%, rgba(169, 39, 45, 0.38), transparent 34%),
+    radial-gradient(ellipse at 50% 94%, rgba(213, 166, 63, 0.13), transparent 52%),
+    linear-gradient(165deg, #540811 0%, #2a0308 62%, #48060d 100%);
+}
+.hero-frame,
+.hero-frame span {
+  border-color: rgba(213, 166, 63, 0.62);
+}
+.hero-alpana,
+.hero-topor {
+  color: var(--gold-light);
+}
+.hero-topor {
+  opacity: 0.56;
+}
+.hero-overline,
+.hero-date,
+.hero-side-note,
+.hero-scroll {
+  color: var(--gold-light);
+}
+.hero-names i,
+.script-line,
+.closing-copy .script-line {
+  color: var(--gold);
+}
+.hero-kalash {
+  position: absolute;
+  bottom: 11%;
+  left: 50%;
+  width: clamp(6rem, 12vw, 10rem);
+  color: var(--gold-light);
+  opacity: 0.24;
+  transform: translateX(-50%);
+}
+.hero-content {
+  padding-bottom: clamp(3rem, 7vh, 5rem);
+}
+.section-paper,
+.invitation-section,
+.gallery-section {
+  background: var(--maroon-light);
+}
+.invitation-section h2,
+.traditions-heading h2,
+.celebration-heading h2,
+.gallery-heading h2,
+.couple-copy h2,
+.venue-copy h2,
+.ritual-copy h3,
+.event-entry h3 {
+  color: var(--cream);
+}
+.invitation-message,
+.traditions-intro,
+.ritual-copy > p:not(.eyebrow),
+.event-note,
+.event-overline,
+.couple-copy > p:not(.script-line),
+.venue-details div,
+.venue-details span,
+.gallery-item figcaption,
+.gallery-note,
+.details-pending {
+  color: rgba(245, 233, 209, 0.78);
+}
+.invitation-date,
+.ritual-number,
+.gallery-item figcaption span,
+.event-entry time,
+.venue-details,
+.text-link,
+.section-index,
+.section-index span {
+  color: var(--gold-light);
+}
+.invitation-orbit,
+.invitation-orbit::before,
+.invitation-orbit::after {
+  border-color: rgba(213, 166, 63, 0.22);
+}
+.section-index span {
+  opacity: 0.72;
+}
+.traditions-section {
+  background:
+    radial-gradient(ellipse at 90% 12%, rgba(104, 18, 28, 0.72), transparent 38%), #38050b;
+}
+.traditions-section::before {
+  opacity: 0.25;
+  background: radial-gradient(
+    ellipse at 10% 75%,
+    rgba(213, 166, 63, 0.14),
+    transparent 38%
+  );
+}
+.ritual-row {
+  border-color: rgba(213, 166, 63, 0.24);
+}
+.ritual-art-wrap {
+  background: linear-gradient(140deg, rgba(104, 18, 28, 0.65), rgba(42, 3, 8, 0.35));
+}
+.ritual-art-wrap::before {
+  border-color: rgba(213, 166, 63, 0.55);
+}
+.ritual-artwork,
+.ritual-artwork--leaf,
+.ritual-artwork--conch,
+.ritual-artwork--topor {
+  color: var(--gold-light);
+}
+.art-caption,
+.ritual-footnote,
+.traditions-endmark {
+  color: var(--gold);
+}
+.celebrations-section {
+  background: linear-gradient(160deg, #68121c, #3a050b 72%);
+}
+.celebration-pattern {
+  border-color: rgba(213, 166, 63, 0.22);
+  box-shadow:
+    0 0 0 2rem rgba(213, 166, 63, 0.04),
+    0 0 0 5rem rgba(213, 166, 63, 0.025);
+}
+.timeline-thread,
+.detail-rule {
+  background-color: rgba(213, 166, 63, 0.68);
+}
+.timeline-flower {
+  color: var(--gold-light);
+}
+.event-entry--left {
+  padding: 2rem 1.8rem;
+  border: 1px solid rgba(240, 209, 122, 0.3);
+  background: linear-gradient(145deg, rgba(104, 18, 28, 0.46), rgba(42, 3, 8, 0.4));
+}
+.event-entry--right {
+  padding: 2rem 1.8rem;
+  border: 1px solid rgba(213, 166, 63, 0.48);
+  background: linear-gradient(145deg, rgba(42, 3, 8, 0.32), rgba(104, 18, 28, 0.62));
+}
+.event-entry--left h3::after,
+.event-entry--right h3::after {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin-top: 0.7rem;
+  background: var(--gold);
+  content: "";
+}
+.event-entry--left h3::after {
+  margin-left: auto;
+}
+.event-entry--right h3::after {
+  margin-right: auto;
+}
+.couple-section {
+  background: #2a0308;
+}
+.couple-photo,
+.couple-photo--one,
+.couple-photo--two {
+  background-color: #4a0a11;
+}
+.couple-photo::before {
+  background:
+    linear-gradient(155deg, rgba(213, 166, 63, 0.12), transparent 50%),
+    radial-gradient(ellipse at 60% 34%, rgba(104, 18, 28, 0.78), transparent 48%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.38), transparent 58%);
+}
+.photo-placeholder-label {
+  color: var(--gold-light);
+}
+.couple-photo .photo-alpana,
+.couple-photo--two .ritual-artwork {
+  color: var(--gold-light);
+}
+.venue-section {
+  background: var(--maroon-light);
+}
+.venue-art {
+  background: linear-gradient(170deg, #64111a, #2a0308);
+}
+.venue-art::before {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 4rem,
+      rgba(213, 166, 63, 0.14) 4.1rem 4.16rem,
+      transparent 4.2rem 8rem
+    ),
+    linear-gradient(0deg, rgba(42, 3, 8, 0.54), transparent 70%);
+}
+.venue-horizon--one {
+  background: #8a5b22;
+  opacity: 0.25;
+}
+.venue-horizon--two {
+  background: #2a0308;
+  opacity: 0.55;
+}
+.venue-art .ritual-artwork {
+  color: var(--gold-light);
+}
+.gallery-section {
+  background: #3a050b;
+}
+.gallery-art,
+.gallery-item--red .gallery-art,
+.gallery-item--ivory .gallery-art,
+.gallery-item--sage .gallery-art,
+.gallery-item--gold .gallery-art {
+  background: linear-gradient(145deg, #68121c, #35050b);
+}
+.gallery-art .ritual-artwork {
+  color: var(--gold-light);
+}
+.gallery-art .paan-leaf {
+  color: var(--gold);
+}
+.gallery-frame {
+  border-color: rgba(240, 209, 122, 0.7);
+}
+.gallery-placeholder {
+  color: var(--gold-light);
+}
+.closing-section {
+  background: #240207;
+}
+.closing-conch,
+.closing-alpana {
+  color: var(--gold-light);
+}
+.closing-names span,
+.back-to-top span {
+  color: var(--gold);
+}
+.site-header {
+  color: var(--gold-light);
+  mix-blend-mode: normal;
+}
+.site-header nav a,
+.header-date,
+.wordmark {
+  color: var(--gold-light);
+}
+.wordmark span {
+  color: var(--gold);
+}
+.text-link {
+  border-color: rgba(213, 166, 63, 0.65);
+}
+.site-header nav a:hover,
+.text-link:hover {
+  color: var(--gold-light);
+}
+.gold-border,
+.topor-ornament,
+.mukut-ornament,
+.kalash-ornament {
+  color: var(--gold);
+}
+
+/* Five-second, reduced-motion-aware welcome */
+.ganesha-loader {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%, #560a14, var(--maroon-dark) 72%);
+  color: var(--gold-light);
+}
+.loader-frame {
+  position: absolute;
+  inset: clamp(0.6rem, 2vw, 1.4rem);
+  width: calc(100% - clamp(1.2rem, 4vw, 2.8rem));
+  height: calc(100% - clamp(1.2rem, 4vw, 2.8rem));
+  overflow: visible;
+  color: var(--gold);
+}
+.loader-frame path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.35;
+}
+.loader-center {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(88vw, 38rem);
+  text-align: center;
+}
+.loader-art-wrap {
+  position: relative;
+  width: clamp(280px, 28vw, 340px);
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+.loader-gold-halo {
+  position: absolute;
+  z-index: -1;
+  inset: 1.5%;
+  border: 1px solid rgba(213, 166, 63, 0.62);
+  border-radius: 50%;
+  box-shadow:
+    0 0 28px rgba(213, 166, 63, 0.17),
+    inset 0 0 28px rgba(213, 166, 63, 0.1);
+  transform-origin: center;
+}
+.loader-white-medallion {
+  position: absolute;
+  z-index: 0;
+  top: 49.2%;
+  left: 50.6%;
+  width: 61%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(213, 166, 63, 0.34);
+  border-radius: 50%;
+  background: radial-gradient(circle at 46% 42%, #fff 0%, #fff 68%, #e0e1df 100%);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+  transform: translate(-50%, -50%);
+}
+.loader-ganesha {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  clip-path: circle(74% at 50% 50%);
+  object-fit: contain;
+}
+.loader-gold-sweep {
+  position: absolute;
+  z-index: 2;
+  top: -15%;
+  bottom: -15%;
+  left: 0;
+  width: 28%;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 240, 177, 0.64), transparent);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.loader-names {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: baseline;
+  gap: 0.22em;
+  margin: 1.1rem 0 0;
+  color: var(--cream);
+  font: 400 clamp(2rem, 5vw, 3.2rem)/1 var(--serif);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.38);
+  white-space: nowrap;
+}
+.loader-names span {
+  color: var(--gold);
+  font-family: var(--script);
+}
+.loader-separator {
+  display: block;
+  width: min(70vw, 19rem);
+  height: 0.7rem;
+  margin-top: 0.55rem;
+  color: var(--gold);
+  transform-origin: center;
+}
+.experience-loading {
+  background: var(--maroon);
+  color: var(--gold-light);
+}
+@media (max-width: 620px) {
+  .ganesha-loader {
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .loader-center {
+    width: min(90vw, 26rem);
+  }
+  .loader-art-wrap {
+    width: clamp(190px, 58vw, 230px);
+  }
+  .loader-names {
+    gap: 0.16em;
+    margin-top: 0.9rem;
+    font-size: clamp(1.55rem, 7.5vw, 2.25rem);
+  }
+  .envelope-stage {
+    width: min(58vw, 24rem);
+    justify-self: center;
+  }
+  .envelope-overline {
+    top: 7%;
+    font-size: 1rem;
+  }
+  .envelope-crest {
+    width: min(100%, 12rem);
+    height: 2.7rem;
+    gap: 0.18rem;
+  }
+  .letter-bottom-border {
+    height: 0.4rem;
+  }
+  .envelope-seal {
+    top: 7%;
+    bottom: auto;
+    width: 1.65rem;
+    font-size: 0.52rem;
+  }
+  .ribbon-horizontal {
+    top: 91%;
+  }
+  .ribbon-knot {
+    top: 83%;
+  }
+  .envelope-intro .invitation-letter h1 {
+    flex-direction: column;
+    gap: 0.08em;
+    font-size: clamp(1.3rem, 5vw, 1.7rem);
+    line-height: 0.84;
+  }
+  .envelope-intro .intro-copy {
+    justify-self: center;
+  }
+  .envelope-intro .invitation-letter h1 span {
+    font-size: 1rem;
+  }
+  .envelope-intro .invitation-letter .eyebrow {
+    font-size: 0.45rem;
+  }
+  .envelope-intro .letter-script {
+    margin: 0.3rem 0;
+    font-size: 1.05rem;
+  }
+  .envelope-intro .letter-date {
+    margin-top: 0.35rem;
+    font-size: 0.45rem;
+  }
+  .envelope-intro .letter-mark {
+    display: none;
+  }
+  .event-entry--left,
+  .event-entry--right {
+    padding: 1.35rem 0.85rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-particle {
+    display: none;
+  }
+}

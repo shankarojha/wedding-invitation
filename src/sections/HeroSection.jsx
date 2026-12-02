@@ -1,7 +1,8 @@
 import AlpanaMotif from "../components/decorations/AlpanaMotif";
-import RitualArtwork from "../components/decorations/RitualArtwork";
+import { GoldBorder, KalashOrnament } from "../components/decorations/BengaliOrnaments";
 import { wedding } from "../data/wedding";
 import { formatDate } from "../data/wedding";
+import { GroomTopor } from "./BengaliMotifs";
 
 export default function HeroSection() {
   return (
@@ -16,7 +17,8 @@ export default function HeroSection() {
       </div>
       <AlpanaMotif className="hero-alpana hero-alpana--one" color="#e8d9bd" />
       <AlpanaMotif className="hero-alpana hero-alpana--two" color="#e8d9bd" />
-      <RitualArtwork motif="topor" className="hero-topor" />
+      <GroomTopor className="hero-topor" />
+      <KalashOrnament className="hero-kalash" />
       <div className="hero-content">
         <p className="hero-overline" data-hero-line>
           A Bengali wedding celebration
@@ -39,6 +41,7 @@ export default function HeroSection() {
       <p className="hero-side-note" aria-hidden="true">
         A new story begins
       </p>
+      <GoldBorder className="section-bottom-border" />
     </section>
   );
 }

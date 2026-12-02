@@ -1,5 +1,6 @@
 import AlpanaMotif from "../components/decorations/AlpanaMotif";
 import RitualArtwork from "../components/decorations/RitualArtwork";
+import { GoldBorder } from "../components/decorations/BengaliOrnaments";
 import { wedding } from "../data/wedding";
 import { formatDate } from "../data/wedding";
 
@@ -21,6 +22,7 @@ export default function ClosingSection() {
       <a href="#home" className="back-to-top">
         Return to the beginning <span aria-hidden="true">↑</span>
       </a>
+      <GoldBorder className="section-bottom-border" />
     </footer>
   );
 }
