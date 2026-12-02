@@ -1,0 +1,21 @@
+:root {
+  --paper: #f5efe5;
+  --paper-light: #fbf8f2;
+  --aged-paper: #eae0d1;
+  --ink: #423a32;
+  --muted: #81766b;
+  --red: #984e50;
+  --burgundy: #713c40;
+  --gold: #b49a76;
+  --sage: #87917b;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --script: "Great Vibes", cursive;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --content-width: 74rem;
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,10 @@
+{
+  "plugins": ["react", "jsx-a11y"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "react-in-jsx-scope": "off"
+  }
+}

@@ -1,122 +1,87 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
+import EnvelopeIntro from "./sections/EnvelopeIntro";
+import { useSmoothScroll } from "./hooks/useSmoothScroll";
+import { wedding } from "./data/wedding";
+
+gsap.registerPlugin(useGSAP);
+
+const WeddingExperience = lazy(() => import("./WeddingExperience.jsx"));
 
 function App() {
-  const [count, setCount] = useState(0)
+  const root = useRef(null);
+  const openRef = useRef(null);
+  const opening = useRef(false);
+  const [isOpen, setIsOpen] = useState(false);
+  useSmoothScroll(isOpen);
+
+  useEffect(() => {
+    document.title = `${wedding.couple.bride} & ${wedding.couple.groom} - Wedding Invitation`;
+  }, []);
+
+  useGSAP(
+    (_, contextSafe) => {
+      openRef.current = contextSafe(() => {
+        if (opening.current) return;
+        opening.current = true;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          setIsOpen(true);
+          return;
+        }
+
+        const timeline = gsap.timeline({
+          defaults: { ease: "power3.inOut" },
+          onComplete: () => setIsOpen(true),
+        });
+        timeline
+          .to("[data-ribbon]", { scale: 0, opacity: 0, duration: 0.55, stagger: 0.04 }, 0)
+          .to("[data-knot]", { scale: 0.2, rotation: 120, opacity: 0, duration: 0.45 }, 0)
+          .to(
+            "[data-flap]",
+            { rotateX: -168, duration: 0.85, ease: "power2.inOut" },
+            0.32,
+          )
+          .to("[data-letter]", { y: -112, duration: 0.95, ease: "power2.out" }, 0.8)
+          .to("[data-envelope]", { y: 80, scale: 0.92, opacity: 0, duration: 0.8 }, 1.4)
+          .to(".intro-copy", { y: 20, opacity: 0, duration: 0.45 }, 1.38)
+          .to(".envelope-intro", { opacity: 0, duration: 0.65 }, 1.8);
+      });
+    },
+    { scope: root, dependencies: [], revertOnUpdate: true },
+  );
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <div
+      className="site-root"
+      ref={root}
+      style={{
+        "--paper": wedding.design.paper,
+        "--paper-light": wedding.design.paperLight,
+        "--aged-paper": wedding.design.agedPaper,
+        "--red": wedding.design.red,
+        "--burgundy": wedding.design.burgundy,
+        "--gold": wedding.design.gold,
+        "--sage": wedding.design.sage,
+        "--ink": wedding.design.ink,
+      }}
+    >
+      {!isOpen && <EnvelopeIntro onOpen={() => openRef.current?.()} />}
+      <div className="site-world" inert={!isOpen} aria-hidden={!isOpen}>
+        {isOpen && (
+          <Suspense
+            fallback={
+              <p className="experience-loading" aria-live="polite">
+                Preparing the celebration
+              </p>
+            }
+          >
+            <WeddingExperience />
+          </Suspense>
+        )}
+      </div>
+    </div>
+  );
 }
 
-export default App
+export default App;

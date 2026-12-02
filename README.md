@@ -1,16 +1,37 @@
-# React + Vite
+# Susmita and Shankar's wedding invitation
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive, English-language Bengali wedding invitation with a cinematic opening, illustrated cultural details, and a multi-section celebration story. Update names, confirmed dates, venue details, gallery placeholders, and design tokens in `src/data/wedding.js`.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Requires Node.js 22 or newer.
 
-## React Compiler
+```sh
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Quality and production
 
-## Expanding the ESLint configuration
+```sh
+npm run lint
+npm run lint:fix
+npm run format
+npm run format:check
+npm run build
+npm run preview
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The production build is static and can be deployed to Vercel or GitHub Pages. Update Vite's `base` setting if deploying beneath a GitHub Pages project path.
+
+## Structure
+
+- `src/data/wedding.js` - couple, date, venue, gallery, ritual, and design configuration
+- `src/sections/` - independently composed invitation experience sections
+- `src/components/decorations/` - original SVG alpana-inspired and Bengali wedding illustrations
+- `src/components/ui/MotionLink.jsx` - Motion interaction loaded with the opened experience
+- `src/hooks/useSmoothScroll.js` - reduced-motion-aware Lenis lifecycle
+- `src/WeddingExperience.jsx` - scroll reveals, SVG strokes, and desktop parallax
+- `src/App.jsx` - accessible envelope opening timeline and design token setup
+
+Couple portrait and gallery panels are explicitly marked placeholders until photographs are supplied. Venue and map details remain configurable and are not fabricated.
