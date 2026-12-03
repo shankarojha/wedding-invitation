@@ -1,5 +1,3 @@
-import AlpanaMotif from "../components/decorations/AlpanaMotif";
-import RitualArtwork from "../components/decorations/RitualArtwork";
 import MotionLink from "../components/ui/MotionLink";
 import { GoldBorder } from "../components/decorations/BengaliOrnaments";
 import { wedding } from "../data/wedding";
@@ -8,12 +6,7 @@ export default function CoupleSection() {
   return (
     <section className="couple-section" id="couple" aria-labelledby="couple-title">
       <figure className="couple-photo couple-photo--one" data-parallax=".08">
-        <figcaption className="photo-placeholder-label">
-          A portrait of {wedding.couple.bride} and {wedding.couple.groom}
-          <br />
-          <i>Photograph to be added</i>
-        </figcaption>
-        <AlpanaMotif className="photo-alpana" color={wedding.design.red} />
+        <img className="couple-illustration" src="/images/bor-kone.svg" alt="Illustration of a Bengali bride and groom" />
       </figure>
       <div className="couple-copy" data-reveal>
         <div className="section-index">
@@ -34,12 +27,7 @@ export default function CoupleSection() {
         </MotionLink>
       </div>
       <figure className="couple-photo couple-photo--two" data-parallax=".05">
-        <figcaption className="photo-placeholder-label">
-          A moment together
-          <br />
-          <i>Photograph to be added</i>
-        </figcaption>
-        <RitualArtwork motif="lotus" />
+        <img className="couple-ornament" src="/images/mukut.svg" alt="" />
       </figure>
       <GoldBorder className="section-bottom-border" />
     </section>

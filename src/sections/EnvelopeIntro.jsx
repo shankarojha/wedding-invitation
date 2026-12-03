@@ -2,9 +2,8 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import AlpanaMotif from "../components/decorations/AlpanaMotif";
-import { GoldBorder, KalashOrnament } from "../components/decorations/BengaliOrnaments";
+import { GoldBorder } from "../components/decorations/BengaliOrnaments";
 import { formatDate, wedding } from "../data/wedding";
-import { BrideMukut, GroomTopor, PaanLeaf } from "./BengaliMotifs";
 
 export default function EnvelopeIntro({ onOpen }) {
   const dialog = useRef(null);
@@ -22,38 +21,21 @@ export default function EnvelopeIntro({ onOpen }) {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
       gsap
-        .timeline()
-        .fromTo(
-          "[data-envelope-ornament]",
-          { autoAlpha: 0, y: 9, scale: 0.96 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.55,
-            stagger: 0.16,
-            ease: "power2.out",
-          },
-        )
-        .fromTo(
-          "[data-envelope-ornament]",
-          { filter: "drop-shadow(0 0 0 rgba(240, 209, 122, 0))" },
-          {
-            filter: "drop-shadow(0 0 7px rgba(240, 209, 122, 0.38))",
-            duration: 0.65,
-            stagger: 0.14,
-            yoyo: true,
-            repeat: 1,
-            ease: "sine.inOut",
-          },
-          0.85,
-        );
+        .timeline({ defaults: { ease: "power3.out" } })
+        .from(".mandap-frame", { scale: 0.96, opacity: 0, duration: 1.2 })
+        .from(".intro-card", { y: 30, opacity: 0, duration: 1 }, 0.18)
+        .from(".intro-couple", { x: 32, opacity: 0, duration: 1.25 }, 0.4)
+        .from(".intro-card > *", { y: 14, opacity: 0, duration: 0.65, stagger: 0.1 }, 0.68);
 
-      gsap.to("[data-envelope-ornament]", {
-        y: -3,
-        duration: 2.8,
-        delay: 1.25,
-        stagger: 0.18,
+      gsap.to(".intro-aura", {
+        rotation: 360,
+        duration: 60,
+        repeat: -1,
+        ease: "none",
+      });
+      gsap.to(".intro-couple", {
+        y: -7,
+        duration: 4,
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut",
@@ -73,58 +55,52 @@ export default function EnvelopeIntro({ onOpen }) {
       }}
     >
       <div className="intro-wash" aria-hidden="true" />
-      <AlpanaMotif className="intro-alpana" color={wedding.design.red} />
-      <PaanLeaf className="intro-leaf" />
-      <p className="envelope-overline">Joyfully invite you to celebrate</p>
-      <div className="envelope-stage" data-envelope>
-        <div className="envelope-back" />
-        <div className="invitation-letter" data-letter>
-          <span className="letter-rule" />
-          <p className="eyebrow">A Bengali wedding invitation</p>
-          <p className="letter-script">With joy in our hearts</p>
-          <h1>
-            {wedding.couple.bride}
-            <span>&</span>
-            {wedding.couple.groom}
+      <AlpanaMotif className="intro-alpana" color={wedding.design.gold} />
+      <div className="mandap-frame" data-opening aria-hidden="true">
+        <span className="mandap-pillar mandap-pillar--left" />
+        <span className="mandap-pillar mandap-pillar--right" />
+        <span className="mandap-canopy" />
+        <span className="mandap-door mandap-door--left" data-door-left />
+        <span className="mandap-door mandap-door--right" data-door-right />
+        <span className="mandap-chain mandap-chain--one">◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆</span>
+        <span className="mandap-chain mandap-chain--two">◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆</span>
+      </div>
+
+      <main className="intro-scene" data-folio>
+        <section className="intro-card" aria-labelledby="intro-names">
+          <p className="intro-kicker">With the blessings of our families</p>
+          <span className="intro-shubh">শুভ বিবাহ</span>
+          <h1 className="intro-names" id="intro-names">
+            <span>{wedding.couple.bride}</span>
+            <i>&amp;</i>
+            <span>{wedding.couple.groom}</span>
           </h1>
-          <div className="envelope-crest">
-            <span className="envelope-motif envelope-motif--topor" data-envelope-ornament>
-              <GroomTopor />
-            </span>
-            <span
-              className="envelope-motif envelope-motif--kalash"
-              data-envelope-ornament
-            >
-              <KalashOrnament />
-            </span>
-            <span className="envelope-motif envelope-motif--mukut" data-envelope-ornament>
-              <BrideMukut />
-            </span>
-          </div>
-          <p className="letter-date">{formatDate(wedding.dates.wedding)}</p>
-          <GoldBorder className="letter-bottom-border" />
+          <GoldBorder className="intro-divider" />
+          <p className="intro-invitation">invite you to share in the joy of their wedding</p>
+          <time className="intro-date" dateTime={wedding.dates.wedding}>
+            {formatDate(wedding.dates.wedding)}
+          </time>
+          <button className="open-invitation" onClick={onOpen}>
+            <span>Enter the celebration</span>
+            <span className="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <span className="intro-hint">A Bengali wedding celebration</span>
+        </section>
+
+        <div className="intro-art" aria-hidden="true">
+          <span className="intro-aura intro-aura--outer" />
+          <span className="intro-aura intro-aura--inner" />
+          <span className="intro-arch" />
+          <img
+            className="intro-couple"
+            src="/images/bor-kone.svg"
+            alt=""
+            width="600"
+            height="580"
+          />
+          <span className="intro-art-caption">Together, with love</span>
         </div>
-        <div className="envelope-pocket" />
-        <div className="envelope-flap" data-flap />
-        <span className="ribbon ribbon-horizontal" data-ribbon />
-        <span className="ribbon ribbon-vertical" data-ribbon />
-        <span className="ribbon-knot" data-knot aria-hidden="true" />
-        <span className="envelope-seal" aria-hidden="true">
-          {wedding.couple.bride[0]}
-          <span>&</span>
-          {wedding.couple.groom[0]}
-        </span>
-      </div>
-      <div className="intro-copy">
-        <span className="eyebrow">A little note, sealed with love</span>
-        <button className="open-invitation" onClick={onOpen}>
-          <span>Open your invitation</span>
-          <span className="button-arrow" aria-hidden="true">
-            &rarr;
-          </span>
-        </button>
-        <span className="intro-hint">Tap to begin</span>
-      </div>
+      </main>
       <GoldBorder className="envelope-bottom-border" />
     </dialog>
   );

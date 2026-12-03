@@ -1,0 +1,211 @@
+/* Clean ceremonial opening */
+.envelope-intro { display: block; padding: 0; background: #2a0308; perspective: 1600px; }
+.envelope-intro::backdrop { background: #2a0308; }
+.envelope-intro .intro-wash { background: radial-gradient(circle at 72% 42%, rgba(159,47,34,.27), transparent 31%), radial-gradient(circle at 28% 46%, rgba(213,166,63,.08), transparent 37%), linear-gradient(125deg, #260307 0%, #520811 54%, #270308 100%); }
+.envelope-intro .intro-alpana { left: 50%; top: 50%; width: min(88vw, 70rem); opacity: .055; transform: translate(-50%,-50%) rotate(12deg); }
+.mandap-frame { position: absolute; inset: clamp(1rem,4vw,3.75rem); z-index: 2; pointer-events: none; }
+.mandap-pillar { position: absolute; top: 11%; bottom: 9%; width: clamp(8px,1.1vw,16px); border: 1px solid #f0d17a; background: linear-gradient(90deg,#8e6523,#efcc6d 45%,#9e7023); box-shadow: 0 0 18px rgba(213,166,63,.2); }
+.mandap-pillar::before,.mandap-pillar::after { position: absolute; left: 50%; width: 3.5rem; height: 1.2rem; border: 1px solid #c89738; content: ""; transform: translateX(-50%); background: #4c0910; }
+.mandap-pillar::before { top: -1.2rem; border-radius: 50% 50% 0 0; }
+.mandap-pillar::after { bottom: -1.2rem; }
+.mandap-pillar--left { left: 3%; }.mandap-pillar--right { right: 3%; }
+.mandap-canopy { position: absolute; top: 0; left: 3%; right: 3%; height: 12%; background: radial-gradient(ellipse at 50% 100%,transparent 48%,rgba(213,166,63,.85) 49% 51%,transparent 52%) 0 0 / 4rem 100% repeat-x; border-bottom: 1px solid rgba(240,209,122,.5); }
+.mandap-door { position: absolute; z-index: -1; top: 11%; bottom: 9%; width: 43%; background: linear-gradient(130deg,rgba(104,18,28,.15),rgba(29,2,6,.3)); border-top: 1px solid rgba(213,166,63,.18); }
+.mandap-door--left { left: 3.7%; transform-origin: left; }.mandap-door--right { right: 3.7%; transform-origin: right; }
+.mandap-chain { position: absolute; left: 4%; right: 4%; top: 6%; color: #d5a63f; font-size: clamp(.55rem,1vw,.9rem); letter-spacing: clamp(.2rem,1.8vw,1.8rem); opacity: .52; white-space: nowrap; overflow: hidden; text-align: center; }.mandap-chain--two { top: 10%; opacity: .22; font-size: .55rem; }
+.intro-scene { position: relative; z-index: 4; display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: center; width: min(88vw,74rem); height: 100%; margin: 0 auto; gap: clamp(1rem,4vw,4.5rem); }
+.intro-card { display: flex; flex-direction: column; align-items: flex-start; max-width: 36rem; padding: clamp(1rem,3vw,3rem); }
+.intro-kicker,.intro-invitation,.intro-hint { margin: 0; color: #d9bd82; font-size: clamp(.62rem,.9vw,.76rem); line-height: 1.7; letter-spacing: .14em; text-transform: uppercase; }
+.intro-shubh { margin: clamp(1.2rem,3vh,2.4rem) 0 .55rem; color: #e6bb5b; font: 500 clamp(1rem,1.8vw,1.4rem) var(--serif); letter-spacing: .12em; }
+.intro-names { margin: 0; color: #fff8e9; font: 500 clamp(3.2rem,6.6vw,6.4rem)/.82 var(--serif); letter-spacing: -.055em; }.intro-names span { display: block; }.intro-names i { display: block; margin: .08em 0 .02em .42em; color: #d5a63f; font: 400 .58em var(--script); }
+.intro-divider { width: min(21rem,80%); height: .8rem; margin: clamp(1rem,2.4vh,1.7rem) 0; color: #d5a63f; }
+.intro-invitation { max-width: 29rem; font-family: var(--serif); font-size: clamp(1rem,1.45vw,1.25rem); letter-spacing: .03em; text-transform: none; }
+.intro-date { margin-top: .5rem; color: #f0d17a; font: 500 clamp(.8rem,1.2vw,1rem) var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.intro-card .open-invitation { min-width: min(18rem,100%); justify-content: space-between; margin-top: clamp(1.4rem,4vh,2.5rem); padding: 1rem 1.2rem; border-color: rgba(240,209,122,.7); background: transparent; }.intro-card .open-invitation:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,.2); }.intro-hint { margin-top: .8rem; font-size: .58rem; opacity: .7; }
+.intro-art { position: relative; align-self: stretch; display: grid; place-items: end center; min-height: 0; isolation: isolate; }
+.intro-arch { position: absolute; z-index: -1; top: 8%; bottom: 0; left: 5%; right: 5%; border: 1px solid rgba(240,209,122,.45); border-bottom: 0; border-radius: 48% 48% 0 0 / 35% 35% 0 0; background: radial-gradient(circle at 50% 40%,rgba(139,34,39,.34),transparent 68%); }
+.intro-aura { position: absolute; z-index: -2; left: 8%; right: 8%; top: 10%; aspect-ratio: 1; border: 1px solid rgba(213,166,63,.25); border-radius: 50%; }.intro-aura--outer { border-style: dashed; }.intro-aura--inner { left: 17%; right: 17%; top: 19%; border-color: rgba(213,166,63,.13); }
+.intro-couple { width: min(42vw,35rem); max-height: 88vh; object-fit: contain; object-position: bottom; filter: drop-shadow(0 20px 24px rgba(0,0,0,.34)); }
+.intro-art-caption { position: absolute; right: 1%; bottom: 5%; padding: .45rem .7rem; background: rgba(42,3,8,.65); color: #f0d17a; font: 1rem var(--script); transform: rotate(-4deg); }
+@media (max-width:760px) {
+  .envelope-intro .intro-scene { grid-template-columns: 1fr; width: min(92vw,34rem); height: 100%; padding: clamp(.5rem,2vh,1rem) 0; gap: 0; }
+  .intro-card { align-items: center; align-self: start; grid-row: 1; padding: 2.2rem 1.25rem 0; text-align: center; }.intro-shubh { margin-top: 1.1rem; }.intro-kicker { font-size: .55rem; }
+  .intro-names { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: .12em; font-size: clamp(2.5rem,12vw,4rem); line-height: .95; }.intro-names span { display: inline; }.intro-names i { margin: 0; font-size: .52em; }
+  .intro-divider { width: 15rem; margin: .65rem 0; }.intro-invitation { font-size: .92rem; }.intro-card .open-invitation { margin-top: 1rem; padding: .75rem 1rem; }.intro-hint { display: none; }
+  .intro-art { position: absolute; inset: auto 0 2.2rem; height: 48%; opacity: .96; }.intro-arch { top: 0; left: 13%; right: 13%; }.intro-aura { left: 10%; right: 10%; top: 0; }.intro-couple { width: min(78vw,28rem); max-height: 100%; }.intro-art-caption { right: 5%; bottom: 4%; font-size: .85rem; }
+  .mandap-frame { inset: .75rem; }.mandap-pillar--left { left: 1%; }.mandap-pillar--right { right: 1%; }.mandap-pillar::before,.mandap-pillar::after { width: 2rem; }.mandap-canopy { left: 1%; right: 1%; }.envelope-bottom-border { height: 1rem; }
+}
+@media (max-height:690px) and (max-width:760px) { .intro-card { padding-top: 1.25rem; }.intro-shubh { margin-top: .45rem; }.intro-names { font-size: clamp(2.15rem,10vw,3.1rem); }.intro-date { font-size: .72rem; }.intro-art { height: 42%; bottom: 1.3rem; } }
+
+@media (max-width: 760px) {
+  .envelope-intro {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .envelope-intro .intro-scene {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100%;
+    height: auto;
+    padding: 3rem 1rem 2rem;
+  }
+  .intro-card {
+    align-self: center;
+    position: relative;
+    z-index: 1;
+    padding: 0;
+  }
+  .intro-names {
+    font-size: 2.75rem;
+    letter-spacing: 0;
+  }
+  .intro-art {
+    position: relative;
+    inset: auto;
+    align-self: center;
+    width: min(100%, 22rem);
+    height: auto;
+    aspect-ratio: 1.25;
+  }
+  .intro-couple {
+    width: 100%;
+    height: 100%;
+  }
+  .mandap-frame {
+    position: fixed;
+  }
+}
+
+.invitation-section {
+  background: #fff7e9;
+  color: #58101c;
+}
+.invitation-section h2,
+.invitation-section .invitation-message strong {
+  color: #58101c;
+}
+.invitation-section .invitation-message,
+.invitation-section .section-index,
+.invitation-section .section-index span,
+.invitation-section .invitation-side-label,
+.invitation-section .invitation-date {
+  color: #75412f;
+}
+.invitation-section .script-line,
+.invitation-section .ornamental-divider {
+  color: #a02632;
+}
+.couple-section {
+  background: #284439;
+}
+.couple-photo--one {
+  background: #f7e9cf;
+}
+.couple-photo--two {
+  background: #9c2c32;
+}
+.couple-illustration,
+.couple-ornament {
+  position: relative;
+  z-index: 1;
+  width: 90%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.couple-ornament {
+  width: 70%;
+}
+.gallery-item--red .gallery-art { background: #9b2933; }
+.gallery-item--ivory .gallery-art { background: #d3a753; }
+.gallery-item--sage .gallery-art { background: #355b46; }
+.gallery-item--gold .gallery-art { background: #704425; }
+.gallery-svg {
+  position: relative;
+  z-index: 1;
+  width: 65%;
+  height: 65%;
+  object-fit: contain;
+}
+.hero-section .hero-topor {
+  width: clamp(5rem, 11vw, 9rem);
+}
+
+@media (max-width: 620px) {
+  .site-header {
+    height: auto;
+    min-height: 5.5rem;
+    padding: 1rem 1.2rem;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: center;
+  }
+  .site-header nav {
+    width: 100%;
+    justify-content: center;
+    gap: 1.15rem;
+  }
+  .site-header nav a {
+    font-size: 0.63rem;
+  }
+  .hero-content {
+    width: 100%;
+    padding: 5rem 1rem 4rem;
+  }
+  .hero-names {
+    font-size: 4.5rem;
+    letter-spacing: 0;
+  }
+  .hero-scroll {
+    position: static;
+    margin-top: 1.5rem;
+  }
+  .hero-side-note { display: none; }
+  .hero-section .hero-topor {
+    width: 4.5rem;
+    top: 16%;
+    right: 12%;
+  }
+  .traditions-heading h2,
+  .celebration-heading h2,
+  .gallery-heading h2 {
+    font-size: 2.8rem;
+    letter-spacing: 0;
+  }
+  .ritual-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 2rem 0;
+  }
+  .ritual-art-wrap { min-height: 15rem; }
+  .ritual-copy > p:not(.eyebrow) { font-size: 0.9rem; }
+  .event-timeline { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .timeline-thread, .timeline-flower { display: none; }
+  .event-entry--left, .event-entry--right {
+    grid-column: 1;
+    width: 100%;
+    margin: 0;
+    text-align: left;
+  }
+  .event-entry--left h3::after { margin-left: 0; }
+  .couple-section {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 2rem;
+  }
+  .couple-photo--one, .couple-photo--two, .couple-copy {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .couple-photo--one { width: 100%; height: 24rem; }
+  .couple-photo--two { width: 65%; height: 15rem; margin: 0 0 0 auto; }
+  .couple-copy h2 { font-size: 3.2rem; letter-spacing: 0; }
+  .couple-copy > p:not(.script-line) { font-size: 0.9rem; }
+  .gallery-item:nth-child(even) { margin-top: 2rem; }
+}
+
+@media (max-width: 360px) {
+  .intro-names { font-size: 2.35rem; }
+  .hero-names { font-size: 4rem; }
+  .site-header nav { gap: 0.8rem; }
+}

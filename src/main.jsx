@@ -7,6 +7,7 @@ import "./styles/global.css";
 import "./App.css";
 import "./styles/maroon-theme.css";
 import "./styles/bengali-motifs.css";
+import "./styles/invitation-opening.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

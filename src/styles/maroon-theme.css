@@ -616,6 +616,92 @@
   .event-entry--right {
     padding: 1.35rem 0.85rem;
   }
+  .envelope-intro {
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.2rem;
+    padding-block: clamp(1rem, 3vh, 2.25rem);
+    perspective: 1600px;
+  }
+  .intro-alpana {
+    width: min(92vw, 52rem);
+    opacity: 0.11;
+  }
+  .intro-leaf {
+    display: none;
+  }
+  .envelope-overline {
+    top: clamp(1.1rem, 3.5vh, 2.5rem);
+    z-index: 5;
+    font-family: var(--script);
+    font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+  }
+  .folio-stage {
+    position: relative;
+    z-index: 3;
+    width: min(82vw, 43rem);
+    height: min(62vh, 36rem);
+    max-height: 620px;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 32px 42px rgba(0, 0, 0, 0.5));
+  }
+  .folio-panel {
+    position: absolute;
+    top: 7%;
+    bottom: 7%;
+    overflow: hidden;
+    border: 1px solid rgba(240, 209, 122, 0.58);
+    background: linear-gradient(145deg, #63101a, #3a050b);
+    transform-style: preserve-3d;
+  }
+  .folio-panel--left,
+  .folio-panel--right {
+    z-index: 1;
+    width: 17%;
+  }
+  .folio-panel--center {
+    z-index: 3;
+    left: 8%;
+    right: 8%;
+    padding-inline: 0.65rem;
+  }
+  .folio-panel-number {
+    font-size: 0.72rem;
+  }
+  .folio-panel-floral {
+    font-size: 1.35rem;
+  }
+  .folio-monogram {
+    top: 0.75rem;
+    width: 3rem;
+    height: 3rem;
+    font-size: 0.66rem;
+  }
+  .folio-detail:first-of-type {
+    margin-top: 3.25rem;
+  }
+  .folio-name {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.03rem;
+    line-height: 0.85;
+  }
+  .folio-name span {
+    line-height: 0.7;
+  }
+  .folio-portrait {
+    width: min(96%, 14rem);
+  }
+  .folio-corner {
+    width: 58%;
+  }
+  .intro-copy {
+    margin: 0;
+    gap: 0.42rem;
+  }
+  .open-invitation {
+    min-width: 13.5rem;
+    padding-block: 0.68rem;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .loader-particle {

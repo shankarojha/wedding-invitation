@@ -28,8 +28,11 @@ export default function GallerySection() {
           >
             <div className="gallery-art" data-parallax=".04">
               <span className="gallery-frame" aria-hidden="true" />
-              {index === 2 ? <PaanLeaf /> : <RitualArtwork motif={art[index]} />}
-              <span className="gallery-placeholder">Photograph to be added</span>
+              {index === 0 ? (
+                <img className="gallery-svg" src="/images/mukut.svg" alt="" />
+              ) : index === 1 ? (
+                <img className="gallery-svg" src="/images/topor.svg" alt="" />
+              ) : index === 2 ? <PaanLeaf /> : <RitualArtwork motif={art[index]} />}
             </div>
             <figcaption>
               <span>0{index + 1}</span>
@@ -38,9 +41,6 @@ export default function GallerySection() {
           </figure>
         ))}
       </div>
-      <p className="gallery-note">
-        These keepsake spaces are ready for photographs from the celebration.
-      </p>
       <GoldBorder className="section-bottom-border" />
     </section>
   );

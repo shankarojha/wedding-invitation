@@ -38,21 +38,13 @@ function App() {
           onComplete: () => setIsOpen(true),
         });
         timeline
-          .to("[data-ribbon]", { scale: 0, opacity: 0, duration: 0.55, stagger: 0.04 }, 0)
-          .to("[data-knot]", { scale: 0.2, rotation: 120, opacity: 0, duration: 0.45 }, 0)
-          .to(
-            "[data-flap]",
-            { rotateX: -168, duration: 0.85, ease: "power2.inOut" },
-            0.32,
-          )
-          .to(
-            "[data-letter]",
-            { yPercent: -100, duration: 1.35, ease: "power2.out" },
-            1.08,
-          )
-          .to("[data-envelope]", { y: 80, scale: 0.92, opacity: 0, duration: 0.8 }, 2.1)
-          .to(".intro-copy", { y: 20, opacity: 0, duration: 0.45 }, 1.85)
-          .to(".envelope-intro", { opacity: 0, duration: 0.65 }, 2.45);
+          .to("[data-door-left]", { xPercent: -105, rotateY: -18, opacity: 0.84, duration: 1.35 }, 0)
+          .to("[data-door-right]", { xPercent: 105, rotateY: 18, opacity: 0.84, duration: 1.35 }, 0)
+          .to(".mandap-chain", { y: -45, opacity: 0, duration: 0.7, stagger: 0.08 }, 0.08)
+          .to(".intro-card", { x: -25, opacity: 0, duration: 0.75 }, 0.72)
+          .to(".intro-art", { x: 25, opacity: 0, duration: 0.75 }, 0.72)
+          .to(".mandap-frame", { scale: 1.08, opacity: 0, duration: 0.75 }, 1.05)
+          .to(".envelope-intro", { opacity: 0, duration: 0.55 }, 1.45);
       });
     },
     { scope: root, dependencies: [], revertOnUpdate: true },
