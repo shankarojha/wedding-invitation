@@ -19,7 +19,7 @@ export default function GaneshaLoader({ onComplete }) {
     }
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const duration = reducedMotion ? 1200 : 5000;
+    const duration = reducedMotion ? 900 : 2800;
     const remaining = Math.max(0, duration - (performance.now() - LOADER_STARTED_AT));
     const timer = window.setTimeout(() => {
       loaderFinishedForPage = true;
@@ -38,7 +38,7 @@ export default function GaneshaLoader({ onComplete }) {
         .fromTo(
           root.current,
           { opacity: 0 },
-          { opacity: 1, duration: 0.75, ease: "power1.out" },
+          { opacity: 1, duration: 0.45, ease: "power1.out" },
           0,
         )
         .fromTo(
@@ -49,69 +49,62 @@ export default function GaneshaLoader({ onComplete }) {
           },
           {
             strokeDashoffset: 0,
-            duration: 0.7,
-            stagger: 0.06,
+            duration: 0.6,
+            stagger: 0.05,
             ease: "power2.out",
           },
-          0.1,
+          0.08,
         )
         .fromTo(
           ".loader-gold-halo",
-          { opacity: 0, scale: 0.94 },
-          { opacity: 1, scale: 1, duration: 1, ease: "power2.out" },
-          0.8,
+          { opacity: 0, scale: 0.92 },
+          { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" },
+          0.25,
         )
         .fromTo(
           ".loader-white-medallion",
-          { opacity: 0, scale: 0.92 },
-          { opacity: 1, scale: 1, duration: 0.85, ease: "power2.out" },
-          0.9,
+          { opacity: 0, scale: 0.9 },
+          { opacity: 1, scale: 1, duration: 0.65, ease: "power2.out" },
+          0.3,
         )
         .fromTo(
           ".loader-ganesha",
-          { clipPath: "circle(0% at 50% 50%)", scale: 0.97 },
+          { clipPath: "circle(0% at 50% 50%)", scale: 0.96 },
           {
             clipPath: "circle(74% at 50% 50%)",
             scale: 1,
-            duration: 1.2,
+            duration: 0.85,
             ease: "power2.out",
           },
-          0.8,
-        )
-        .fromTo(
-          ".loader-ganesha",
-          { filter: "drop-shadow(0 0 0 rgba(213, 166, 63, 0))" },
-          {
-            filter: "drop-shadow(0 0 18px rgba(213, 166, 63, 0.28))",
-            duration: 0.9,
-            yoyo: true,
-            repeat: 1,
-            ease: "sine.inOut",
-          },
-          2,
+          0.35,
         )
         .fromTo(
           ".loader-gold-sweep",
           { xPercent: -140, opacity: 0 },
-          { xPercent: 380, opacity: 0.9, duration: 1.05, ease: "power1.inOut" },
-          2.3,
+          { xPercent: 360, opacity: 0.85, duration: 0.85, ease: "power1.inOut" },
+          1.15,
         )
         .fromTo(
           ".loader-names",
-          { y: 12, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.8, ease: "power2.out" },
-          3.5,
+          { y: 10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" },
+          1.45,
         )
         .fromTo(
           ".loader-separator",
           { scaleX: 0, opacity: 0 },
-          { scaleX: 1, opacity: 1, duration: 0.65, ease: "power2.out" },
-          3.75,
+          { scaleX: 1, opacity: 1, duration: 0.45, ease: "power2.out" },
+          1.6,
         )
-        .to(root.current, { opacity: 0, duration: 0.5, ease: "power1.inOut" }, 4.5);
+        .to(root.current, { opacity: 0, duration: 0.4, ease: "power1.inOut" }, 2.4);
     },
     { scope: root, dependencies: [], revertOnUpdate: true },
   );
+
+  const handleSkip = () => {
+    loaderFinishedForPage = true;
+    onComplete();
+  };
 
   return (
     <section
@@ -136,7 +129,7 @@ export default function GaneshaLoader({ onComplete }) {
           <img
             className="loader-ganesha"
             src="/images/ganesha.svg"
-            alt="A detailed green illustration of Lord Ganesha surrounded by a leafy wreath"
+            alt="Lord Ganesha blessing the wedding"
             width="340"
             height="340"
             fetchPriority="high"
@@ -147,10 +140,14 @@ export default function GaneshaLoader({ onComplete }) {
           />
           <span className="loader-gold-sweep" aria-hidden="true" />
         </div>
+        <p className="loader-shubho">{wedding.content.bengaliBlessing}</p>
         <h1 className="loader-names">
           {wedding.couple.bride} <span>&amp;</span> {wedding.couple.groom}
         </h1>
         <GoldBorder className="loader-separator" />
+        <button type="button" className="loader-skip" onClick={handleSkip}>
+          Continue
+        </button>
       </div>
     </section>
   );

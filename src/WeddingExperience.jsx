@@ -6,11 +6,8 @@ import SiteNav from "./components/layout/SiteNav";
 import HeroSection from "./sections/HeroSection";
 import InvitationSection from "./sections/InvitationSection";
 import TraditionsSection from "./sections/TraditionsSection";
-import SubhoDrishtiSection from "./sections/SubhoDrishtiSection";
 import CelebrationsSection from "./sections/CelebrationsSection";
-import CoupleSection from "./sections/CoupleSection";
 import VenueSection from "./sections/VenueSection";
-import GallerySection from "./sections/GallerySection";
 import ClosingSection from "./sections/ClosingSection";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -28,25 +25,25 @@ export default function WeddingExperience() {
 
       gsap.fromTo(
         "[data-hero-line]",
-        { y: 28, opacity: 0.4 },
+        { y: 24, opacity: 0.25 },
         {
           y: 0,
           opacity: 1,
-          duration: 1.15,
-          stagger: 0.14,
+          duration: 0.95,
+          stagger: 0.11,
           ease: "power3.out",
-          delay: 0.15,
+          delay: 0.1,
         },
       );
 
       gsap.utils.toArray("[data-reveal]").forEach((element) => {
         gsap.fromTo(
           element,
-          { y: 28, opacity: 0.72 },
+          { y: 22, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 1.05,
+            duration: 0.85,
             ease: "power3.out",
             scrollTrigger: { trigger: element, start: "top 88%", once: true },
           },
@@ -79,11 +76,11 @@ export default function WeddingExperience() {
             { strokeDasharray: `${length} ${length}`, strokeDashoffset: length },
             {
               strokeDashoffset: 0,
-              duration: 1.8,
+              duration: 1.5,
               ease: "power1.out",
               scrollTrigger: {
                 trigger: shape.closest(".ritual-artwork"),
-                start: "top 82%",
+                start: "top 84%",
                 once: true,
               },
             },
@@ -103,11 +100,8 @@ export default function WeddingExperience() {
         <HeroSection />
         <InvitationSection />
         <TraditionsSection />
-        <SubhoDrishtiSection />
         <CelebrationsSection />
-        <CoupleSection />
         <VenueSection />
-        <GallerySection />
         <ClosingSection />
       </main>
     </div>

@@ -20,7 +20,7 @@ function App() {
   useSmoothScroll(isOpen);
 
   useEffect(() => {
-    document.title = `${wedding.couple.bride} & ${wedding.couple.groom} - Wedding Invitation`;
+    document.title = `${wedding.couple.bride} & ${wedding.couple.groom} · শুভ বিবাহ`;
   }, []);
 
   useGSAP(
@@ -38,13 +38,12 @@ function App() {
           onComplete: () => setIsOpen(true),
         });
         timeline
-          .to("[data-door-left]", { xPercent: -105, rotateY: -18, opacity: 0.84, duration: 1.35 }, 0)
-          .to("[data-door-right]", { xPercent: 105, rotateY: 18, opacity: 0.84, duration: 1.35 }, 0)
-          .to(".mandap-chain", { y: -45, opacity: 0, duration: 0.7, stagger: 0.08 }, 0.08)
-          .to(".intro-card", { x: -25, opacity: 0, duration: 0.75 }, 0.72)
-          .to(".intro-art", { x: 25, opacity: 0, duration: 0.75 }, 0.72)
-          .to(".mandap-frame", { scale: 1.08, opacity: 0, duration: 0.75 }, 1.05)
-          .to(".envelope-intro", { opacity: 0, duration: 0.55 }, 1.45);
+          .to("[data-door-left]", { xPercent: -105, rotateY: -16, opacity: 0.85, duration: 1.1 }, 0)
+          .to("[data-door-right]", { xPercent: 105, rotateY: 16, opacity: 0.85, duration: 1.1 }, 0)
+          .to(".intro-card", { y: -18, opacity: 0, duration: 0.65 }, 0.45)
+          .to(".intro-art", { y: 18, opacity: 0, duration: 0.65 }, 0.45)
+          .to(".mandap-frame", { scale: 1.05, opacity: 0, duration: 0.6 }, 0.65)
+          .to(".envelope-intro", { opacity: 0, duration: 0.45 }, 0.95);
       });
     },
     { scope: root, dependencies: [], revertOnUpdate: true },
@@ -55,16 +54,22 @@ function App() {
       className="site-root"
       ref={root}
       style={{
+        "--ivory": wedding.design.ivory,
+        "--ivory-soft": wedding.design.ivorySoft,
+        "--ivory-card": wedding.design.ivoryCard,
         "--maroon": wedding.design.maroon,
         "--maroon-dark": wedding.design.maroonDark,
         "--maroon-light": wedding.design.maroonLight,
+        "--sindoor": wedding.design.sindoor,
         "--gold": wedding.design.gold,
         "--gold-light": wedding.design.goldLight,
         "--gold-dark": wedding.design.goldDark,
         "--cream": wedding.design.cream,
         "--red": wedding.design.red,
         "--green": wedding.design.green,
-        "--ink": wedding.design.cream,
+        "--holud": wedding.design.holud,
+        "--ink": wedding.design.ink,
+        "--ink-muted": wedding.design.inkMuted,
       }}
     >
       {!loaderDone && <GaneshaLoader onComplete={finishLoader} />}
@@ -74,7 +79,7 @@ function App() {
           <Suspense
             fallback={
               <p className="experience-loading" aria-live="polite">
-                Preparing the celebration
+                শুভ বিবাহ · Preparing the invitation…
               </p>
             }
           >

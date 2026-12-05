@@ -1,28 +1,31 @@
 :root {
-  --maroon: #48060d;
-  --maroon-dark: #2a0308;
-  --maroon-light: #68121c;
-  --gold: #d5a63f;
-  --gold-light: #f0d17a;
-  --gold-dark: #98702b;
-  --cream: #f5e9d1;
-  --red: #a9272d;
-  --green: #526a32;
-  --paper: var(--maroon);
-  --paper-light: var(--maroon-light);
-  --aged-paper: var(--maroon-dark);
-  --ink: var(--cream);
-  --muted: var(--gold-light);
-  --burgundy: var(--gold);
-  --sage: var(--green);
+  --ivory: #fbf6ec;
+  --ivory-soft: #f3e8d5;
+  --ivory-card: #fffdf8;
+  --maroon: #6a1019;
+  --maroon-dark: #38060c;
+  --maroon-light: #8b1d26;
+  --sindoor: #b42224;
+  --gold: #c7942e;
+  --gold-light: #ebd082;
+  --gold-dark: #8c6117;
+  --cream: #fbf6ec;
+  --red: #b42224;
+  --green: #3f6a35;
+  --holud: #e3a018;
+  --ink: #2d1412;
+  --ink-muted: #6d4942;
+
   --serif: "Cormorant Garamond", Georgia, serif;
-  --sans: "DM Sans", Arial, sans-serif;
+  --bengali: "Noto Serif Bengali", "Cormorant Garamond", serif;
+  --sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --script: "Great Vibes", cursive;
+
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2rem;
   --space-5: 3rem;
-  --content-width: 74rem;
+  --content-width: 68rem;
   --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
 }
