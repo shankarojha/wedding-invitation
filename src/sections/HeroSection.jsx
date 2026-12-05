@@ -1,5 +1,7 @@
-import AlpanaMotif from "../components/decorations/AlpanaMotif";
-import { GoldBorder, KalashOrnament } from "../components/decorations/BengaliOrnaments";
+import AlponaBorderEdge from "../components/svg/AlponaBorderEdge";
+import AlponaHalfBorderSvg from "../components/svg/AlponaHalfBorderSvg";
+import AlponaMandalaSvg from "../components/svg/AlponaMandalaSvg";
+import AnimatedBengaliArt from "../components/svg/AnimatedBengaliArt";
 import { formatDate, wedding } from "../data/wedding";
 
 export default function HeroSection() {
@@ -13,9 +15,24 @@ export default function HeroSection() {
         <span />
         <span />
       </div>
-      <AlpanaMotif className="hero-alpana hero-alpana--one" color="#EBD082" />
-      <AlpanaMotif className="hero-alpana hero-alpana--two" color="#EBD082" />
-      <KalashOrnament className="hero-kalash" />
+      <AlponaMandalaSvg
+        className="hero-alpana hero-alpana--one"
+        color="rgba(255, 253, 248, 0.9)"
+        accent="#C9181E"
+      />
+      <AlponaMandalaSvg
+        className="hero-alpana hero-alpana--two"
+        color="rgba(255, 253, 248, 0.9)"
+        accent="#C9181E"
+      />
+      <AlponaHalfBorderSvg
+        className="hero-half-border hero-half-border--left"
+        color="rgba(255, 253, 248, 0.78)"
+      />
+      <AlponaHalfBorderSvg
+        className="hero-half-border hero-half-border--right"
+        color="rgba(255, 253, 248, 0.78)"
+      />
 
       <div className="hero-content">
         <p className="hero-bengali" data-hero-line>
@@ -25,11 +42,21 @@ export default function HeroSection() {
           A Bengali Wedding Invitation
         </p>
         <h1 id="hero-title" className="hero-names" tabIndex="-1">
-          <span data-hero-line>{wedding.couple.bride}</span>
+          <span className="hero-name-row hero-name-row--bride" data-hero-line>
+            <span className="hero-crown hero-crown--mukut" aria-hidden="true">
+              <AnimatedBengaliArt name="mukut" immediate />
+            </span>
+            <span className="hero-name-text">{wedding.couple.bride}</span>
+          </span>
           <i data-hero-line aria-label="and">
             &amp;
           </i>
-          <span data-hero-line>{wedding.couple.groom}</span>
+          <span className="hero-name-row hero-name-row--groom" data-hero-line>
+            <span className="hero-name-text">{wedding.couple.groom}</span>
+            <span className="hero-crown hero-crown--topor" aria-hidden="true">
+              <AnimatedBengaliArt name="topor" immediate />
+            </span>
+          </span>
         </h1>
         <p className="hero-date" data-hero-line>
           {formatDate(wedding.dates.wedding)}
@@ -38,9 +65,15 @@ export default function HeroSection() {
           <span>Scroll to explore</span>
           <i aria-hidden="true" />
         </a>
+        <div className="hero-kalash" aria-hidden="true">
+          <AnimatedBengaliArt name="mangal-ghat" immediate />
+        </div>
       </div>
 
-      <GoldBorder className="section-bottom-border" />
+      <AlponaBorderEdge
+        className="section-bottom-border section-bottom-border--dark"
+        color="rgba(255, 253, 248, 0.85)"
+      />
     </section>
   );
 }

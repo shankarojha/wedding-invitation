@@ -66,6 +66,14 @@ export default function WeddingExperience() {
         });
       });
 
+      gsap.to(".alpona-mandala-svg", {
+        rotation: 360,
+        duration: 95,
+        repeat: -1,
+        ease: "none",
+        transformOrigin: "center center",
+      });
+
       gsap.utils
         .toArray(".ritual-artwork path, .ritual-artwork circle")
         .forEach((shape) => {

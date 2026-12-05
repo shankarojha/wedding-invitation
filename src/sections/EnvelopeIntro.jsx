@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import AlpanaMotif from "../components/decorations/AlpanaMotif";
-import { GoldBorder } from "../components/decorations/BengaliOrnaments";
+import AlponaBorderEdge from "../components/svg/AlponaBorderEdge";
+import AlponaMandalaSvg from "../components/svg/AlponaMandalaSvg";
 import AnimatedBengaliArt from "../components/svg/AnimatedBengaliArt";
 import { formatDate, wedding } from "../data/wedding";
 
@@ -28,9 +28,9 @@ export default function EnvelopeIntro({ onOpen }) {
         .from(".intro-couple-wrap", { y: 24, opacity: 0, duration: 0.95 }, 0.25)
         .from(".intro-card > *", { y: 12, opacity: 0, duration: 0.55, stagger: 0.08 }, 0.45);
 
-      gsap.to(".intro-aura", {
+      gsap.to(".intro-aura, .intro-alpana", {
         rotation: 360,
-        duration: 60,
+        duration: 80,
         repeat: -1,
         ease: "none",
       });
@@ -49,7 +49,11 @@ export default function EnvelopeIntro({ onOpen }) {
       }}
     >
       <div className="intro-wash" aria-hidden="true" />
-      <AlpanaMotif className="intro-alpana" color={wedding.design.gold} />
+      <AlponaMandalaSvg
+        className="intro-alpana"
+        color="rgba(255, 253, 248, 0.9)"
+        accent="#C9181E"
+      />
       <div className="mandap-frame" data-opening aria-hidden="true">
         <span className="mandap-pillar mandap-pillar--left" />
         <span className="mandap-pillar mandap-pillar--right" />
@@ -67,7 +71,7 @@ export default function EnvelopeIntro({ onOpen }) {
             <i>&amp;</i>
             <span>{wedding.couple.groom}</span>
           </h1>
-          <GoldBorder className="intro-divider" />
+          <span className="intro-divider" aria-hidden="true" />
           <p className="intro-invitation">
             invite you to share in the joy of their wedding
           </p>
@@ -89,10 +93,15 @@ export default function EnvelopeIntro({ onOpen }) {
           <div className="intro-couple-wrap">
             <AnimatedBengaliArt name="bor-kone" className="intro-couple" immediate />
           </div>
-          <span className="intro-art-caption">বর ও কনে · Bor &amp; Kone</span>
+          <span className="intro-art-caption">
+            বর ও কনে · {wedding.couple.groom} &amp; {wedding.couple.bride}
+          </span>
         </div>
       </main>
-      <GoldBorder className="envelope-bottom-border" />
+      <AlponaBorderEdge
+        className="envelope-bottom-border"
+        color="rgba(255, 253, 248, 0.82)"
+      />
     </dialog>
   );
 }

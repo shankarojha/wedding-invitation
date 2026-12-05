@@ -5,6 +5,7 @@ import EnvelopeIntro from "./sections/EnvelopeIntro";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
 import { wedding } from "./data/wedding";
 import GaneshaLoader from "./components/loader/GaneshaLoader";
+import BackgroundMusic from "./components/audio/BackgroundMusic";
 
 gsap.registerPlugin(useGSAP);
 
@@ -13,6 +14,7 @@ const WeddingExperience = lazy(() => import("./WeddingExperience.jsx"));
 function App() {
   const root = useRef(null);
   const openRef = useRef(null);
+  const musicRef = useRef(null);
   const opening = useRef(false);
   const [isOpen, setIsOpen] = useState(false);
   const [loaderDone, setLoaderDone] = useState(false);
@@ -49,6 +51,11 @@ function App() {
     { scope: root, dependencies: [], revertOnUpdate: true },
   );
 
+  const handleOpenInvitation = () => {
+    musicRef.current?.startFromGesture();
+    openRef.current?.();
+  };
+
   return (
     <div
       className="site-root"
@@ -72,8 +79,15 @@ function App() {
         "--ink-muted": wedding.design.inkMuted,
       }}
     >
+      <BackgroundMusic
+        ref={musicRef}
+        videoId={wedding.music.youtubeId}
+        startSeconds={wedding.music.startSeconds}
+        volume={wedding.music.volume}
+        visible={isOpen}
+      />
       {!loaderDone && <GaneshaLoader onComplete={finishLoader} />}
-      {loaderDone && !isOpen && <EnvelopeIntro onOpen={() => openRef.current?.()} />}
+      {loaderDone && !isOpen && <EnvelopeIntro onOpen={handleOpenInvitation} />}
       <div className="site-world" inert={!isOpen} aria-hidden={!isOpen}>
         {isOpen && (
           <Suspense

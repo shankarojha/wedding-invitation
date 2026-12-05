@@ -115,9 +115,9 @@ svg {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: clamp(0.85rem, 2vw, 1.35rem);
+  height: 28px;
   pointer-events: none;
-  opacity: 0.75;
+  opacity: 0.9;
 }
 
 @media (prefers-reduced-motion: reduce) {

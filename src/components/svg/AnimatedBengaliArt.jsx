@@ -4,6 +4,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import BorKoneSvg from "./BorKoneSvg";
 import GayeHoludSvg from "./GayeHoludSvg";
+import MaalaBodolSvg from "./MaalaBodolSvg";
+import MangalGhatSvg from "./MangalGhatSvg";
 import MukutSvg from "./MukutSvg";
 import SindurDaanSvg from "./SindurDaanSvg";
 import SubhoDrishtiSvg from "./SubhoDrishtiSvg";
@@ -14,6 +16,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const COMPONENTS = {
   "bor-kone": BorKoneSvg,
   "gaye-holud": GayeHoludSvg,
+  "maala-bodol": MaalaBodolSvg,
+  "mangal-ghat": MangalGhatSvg,
   "subho-drishti": SubhoDrishtiSvg,
   "sindur-daan": SindurDaanSvg,
   mukut: MukutSvg,
@@ -104,7 +108,7 @@ export default function AnimatedBengaliArt({
         : {
             scrollTrigger: {
               trigger: scope,
-              start: "top 82%",
+              start: "top 85%",
               once: true,
             },
           };
@@ -128,34 +132,43 @@ export default function AnimatedBengaliArt({
             { scale: 0.45, opacity: 0.25, svgOrigin: "232 242" },
             { scale: 1, opacity: 0.92, duration: 0.85, ease: "back.out(1.6)" },
             0.85,
+          )
+          .to(
+            ".svg-holud-arm",
+            {
+              rotation: -3,
+              duration: 2.2,
+              repeat: -1,
+              yoyo: true,
+              ease: "sine.inOut",
+              svgOrigin: "358 283",
+            },
+            1.5,
+          )
+          .to(
+            ".svg-holud-bowl-hands",
+            {
+              y: -2,
+              duration: 2.6,
+              repeat: -1,
+              yoyo: true,
+              ease: "sine.inOut",
+            },
+            1.5,
+          )
+          .to(
+            ".svg-garland",
+            {
+              rotation: 1.6,
+              duration: 2.8,
+              repeat: -1,
+              yoyo: true,
+              ease: "sine.inOut",
+              svgOrigin: "398 272",
+            },
+            0.2,
           );
         ceremonyTlRef.current = tl;
-
-        gsap.to(".svg-holud-arm", {
-          rotation: -3,
-          duration: 2.2,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          delay: 1.5,
-          svgOrigin: "358 283",
-        });
-        gsap.to(".svg-holud-bowl-hands", {
-          y: -2,
-          duration: 2.6,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          delay: 1.4,
-        });
-        gsap.to(".svg-garland", {
-          rotation: 1.6,
-          duration: 2.8,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          svgOrigin: "398 272",
-        });
       }
 
       if (name === "subho-drishti") {
@@ -177,36 +190,105 @@ export default function AnimatedBengaliArt({
             { scale: 0.4, opacity: 0, svgOrigin: "298 184" },
             { scale: 1, opacity: 1, duration: 0.85, ease: "back.out(1.8)" },
             0.95,
+          )
+          .to(
+            ".svg-paan-arm-left",
+            {
+              rotation: 2.2,
+              duration: 2.7,
+              repeat: -1,
+              yoyo: true,
+              ease: "sine.inOut",
+              svgOrigin: "163 330",
+            },
+            1.65,
+          )
+          .to(
+            ".svg-paan-arm-right",
+            {
+              rotation: -2.2,
+              duration: 2.7,
+              repeat: -1,
+              yoyo: true,
+              ease: "sine.inOut",
+              svgOrigin: "249 330",
+            },
+            1.65,
+          )
+          .to(
+            ".svg-heart-accent",
+            {
+              y: -5,
+              scale: 1.08,
+              duration: 1.6,
+              repeat: -1,
+              yoyo: true,
+              ease: "sine.inOut",
+              svgOrigin: "298 184",
+            },
+            1.85,
           );
         ceremonyTlRef.current = tl;
+      }
 
-        gsap.to(".svg-paan-arm-left", {
-          rotation: 2.2,
-          duration: 2.7,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          delay: 1.65,
-          svgOrigin: "163 330",
-        });
-        gsap.to(".svg-paan-arm-right", {
-          rotation: -2.2,
-          duration: 2.7,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          delay: 1.65,
-          svgOrigin: "249 330",
-        });
-        gsap.to(".svg-heart-accent", {
-          scale: 1.09,
-          duration: 1.5,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          delay: 1.8,
-          svgOrigin: "298 184",
-        });
+      if (name === "maala-bodol") {
+        const tl = gsap.timeline(triggerConfig);
+        tl.fromTo(
+          ".svg-bride-garland-rig",
+          { rotation: 2, svgOrigin: "184 292" },
+          { rotation: -6, duration: 1.3, ease: "power2.out" },
+          0.1,
+        )
+          .fromTo(
+            ".svg-groom-garland-rig",
+            { rotation: -2, svgOrigin: "414 288" },
+            { rotation: 6, duration: 1.3, ease: "power2.out" },
+            0.1,
+          )
+          .fromTo(
+            ".svg-heart-accent",
+            { scale: 0.4, opacity: 0, y: 4, svgOrigin: "298 184" },
+            { scale: 1, opacity: 1, y: 0, duration: 0.85, ease: "back.out(1.8)" },
+            0.75,
+          )
+          .to(
+            ".svg-bride-garland-rig",
+            {
+              rotation: 0,
+              duration: 1.7,
+              repeat: -1,
+              yoyo: true,
+              ease: "sine.inOut",
+              svgOrigin: "184 292",
+            },
+            1.45,
+          )
+          .to(
+            ".svg-groom-garland-rig",
+            {
+              rotation: 0,
+              duration: 1.7,
+              repeat: -1,
+              yoyo: true,
+              ease: "sine.inOut",
+              svgOrigin: "414 288",
+            },
+            1.45,
+          )
+          .to(
+            ".svg-heart-accent",
+            {
+              y: -6,
+              scale: 1.09,
+              duration: 1.5,
+              repeat: -1,
+              yoyo: true,
+              ease: "sine.inOut",
+              svgOrigin: "298 184",
+            },
+            1.65,
+          );
+        ceremonyTlRef.current = tl;
       }
 
       if (name === "sindur-daan") {
@@ -234,34 +316,44 @@ export default function AnimatedBengaliArt({
             { scale: 0.4, opacity: 0, svgOrigin: "294 156" },
             { scale: 1, opacity: 1, duration: 0.8, ease: "back.out(1.8)" },
             1.15,
+          )
+          .to(
+            ".svg-sindur-arm",
+            {
+              rotation: -2.2,
+              duration: 2.5,
+              repeat: -1,
+              yoyo: true,
+              ease: "sine.inOut",
+              svgOrigin: "358 283",
+            },
+            1.75,
+          )
+          .to(
+            ".svg-bride-hands",
+            {
+              y: -1.5,
+              duration: 2.8,
+              repeat: -1,
+              yoyo: true,
+              ease: "sine.inOut",
+            },
+            0.3,
+          )
+          .to(
+            ".svg-heart-accent",
+            {
+              y: -5,
+              scale: 1.09,
+              duration: 1.6,
+              repeat: -1,
+              yoyo: true,
+              ease: "sine.inOut",
+              svgOrigin: "294 156",
+            },
+            2.0,
           );
         ceremonyTlRef.current = tl;
-
-        gsap.to(".svg-sindur-arm", {
-          rotation: -2.2,
-          duration: 2.5,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          delay: 1.75,
-          svgOrigin: "358 283",
-        });
-        gsap.to(".svg-bride-hands", {
-          y: -1.5,
-          duration: 2.8,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-        gsap.to(".svg-heart-accent", {
-          scale: 1.09,
-          duration: 1.6,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          delay: 1.9,
-          svgOrigin: "294 156",
-        });
       }
 
       if (name === "bor-kone") {
@@ -317,6 +409,27 @@ export default function AnimatedBengaliArt({
           yoyo: true,
           ease: "sine.inOut",
           delay: 0.4,
+        });
+      }
+
+      if (name === "mangal-ghat") {
+        gsap.to(".svg-ghat-body", {
+          y: -4,
+          duration: 3.1,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+        const leaves = scope.querySelectorAll(".svg-mango-leaf");
+        leaves.forEach((leaf, i) => {
+          gsap.to(leaf, {
+            rotation: i % 2 === 0 ? 1.8 : -1.8,
+            duration: 2.4 + (i % 3) * 0.35,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+            svgOrigin: "210 185",
+          });
         });
       }
     },

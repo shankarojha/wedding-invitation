@@ -176,10 +176,10 @@
 
 .loader-separator {
   display: block;
-  width: min(65vw, 16rem);
-  height: 0.65rem;
-  margin-top: 0.65rem;
-  color: var(--gold);
+  width: min(70vw, 17rem);
+  height: 28px;
+  margin-top: 0.45rem;
+  opacity: 0.85;
   transform-origin: center;
 }
 
@@ -341,9 +341,11 @@
 }
 
 .intro-divider {
+  display: block;
   width: min(14rem, 75%);
-  height: 0.65rem;
-  margin: 0.85rem 0;
+  height: 1px;
+  margin: 0.9rem 0;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
 }
 
 .intro-invitation {
@@ -450,7 +452,7 @@
   left: 0;
   z-index: 6;
   width: 100%;
-  height: 0.9rem;
+  height: 28px;
   pointer-events: none;
 }
 
@@ -630,7 +632,7 @@
 .hero-alpana {
   position: absolute;
   width: clamp(10rem, 42vw, 22rem);
-  opacity: 0.13;
+  opacity: 0.16;
   pointer-events: none;
 }
 
@@ -644,14 +646,36 @@
   bottom: 2.5rem;
 }
 
-.hero-kalash {
+.hero-half-border {
+  display: none;
   position: absolute;
-  bottom: 2.2rem;
-  left: 50%;
-  width: clamp(4.75rem, 16vw, 7.5rem);
-  color: var(--gold-light);
-  opacity: 0.22;
-  transform: translateX(-50%);
+  top: 50%;
+  width: clamp(7rem, 14vw, 13rem);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.hero-half-border--left {
+  left: 0;
+  transform: translateY(-50%) scaleX(-1);
+}
+
+.hero-half-border--right {
+  right: 0;
+  transform: translateY(-50%);
+}
+
+@media (min-width: 768px) {
+  .hero-half-border {
+    display: block;
+  }
+}
+
+.hero-kalash {
+  width: clamp(4.25rem, 15vw, 6.25rem);
+  margin-top: 1.5rem;
+  opacity: 0.92;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.35));
   pointer-events: none;
 }
 
@@ -685,8 +709,47 @@
   align-items: center;
   margin: 1.35rem 0 1.1rem;
   color: var(--ivory);
-  font: 400 clamp(3.35rem, 15vw, 7.6rem)/0.82 var(--serif);
+  font: 400 clamp(3rem, 13.5vw, 7.2rem)/0.85 var(--serif);
   letter-spacing: -0.025em;
+}
+
+.hero-names:focus {
+  outline: none;
+}
+
+.hero-name-row {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.hero-name-text {
+  position: relative;
+  z-index: 2;
+  text-shadow:
+    0 2px 14px rgba(34, 4, 7, 0.78),
+    0 0 28px rgba(56, 6, 12, 0.55);
+}
+
+.hero-crown {
+  position: absolute;
+  z-index: 1;
+  top: 36%;
+  opacity: 0.9;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+}
+
+.hero-crown--mukut {
+  right: calc(100% - clamp(0.85rem, 2.4vw, 2.1rem));
+  width: clamp(2.8rem, 12vw, 5.6rem);
+  transform: translateY(-54%) rotate(15deg);
+}
+
+.hero-crown--topor {
+  left: calc(100% - clamp(0.85rem, 2.4vw, 2.1rem));
+  width: clamp(2.55rem, 11vw, 5rem);
+  transform: translateY(-52%) rotate(-15deg);
 }
 
 .hero-names i {
@@ -950,67 +1013,10 @@
   width: min(100%, 20rem);
 }
 
-.animated-svg-btn {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.animated-svg-btn:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
-  border-radius: 0.75rem;
-}
-
 .ritual-svg,
 .animated-svg-wrap svg {
   width: 100%;
   height: auto;
-}
-
-.ritual-replay-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  margin-top: 0.5rem;
-  padding: 0.28rem 0.7rem;
-  border: 1px solid rgba(199, 148, 46, 0.4);
-  border-radius: 999px;
-  background: rgba(251, 246, 236, 0.9);
-  color: var(--ink-muted);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  pointer-events: none;
-}
-
-.ritual-shola-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-  gap: 0.75rem;
-  width: min(100%, 22rem);
-}
-
-.ritual-shola-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.ritual-svg-shola {
-  width: 100%;
-  max-width: 9.5rem;
-}
-
-.ritual-shola-item span {
-  color: var(--maroon);
-  font: 500 0.78rem var(--bengali);
-  letter-spacing: 0.04em;
 }
 
 .ritual-copy {
@@ -1085,7 +1091,7 @@
   }
 }
 
-/* ---------- 7. Celebrations (Subho Bibaho & Bou Bhat) ---------- */
+/* ---------- 7. Celebrations (Shubho Bibaho & Bodhu Boron) ---------- */
 .celebrations-section {
   position: relative;
   overflow: hidden;
@@ -1093,6 +1099,31 @@
   background: var(--ivory);
   color: var(--ink);
   text-align: center;
+}
+
+.celebrations-half {
+  display: none;
+  position: absolute;
+  top: 50%;
+  width: clamp(7rem, 13vw, 11rem);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.celebrations-half--left {
+  left: 0;
+  transform: translateY(-50%) scaleX(-1);
+}
+
+.celebrations-half--right {
+  right: 0;
+  transform: translateY(-50%);
+}
+
+@media (min-width: 768px) {
+  .celebrations-half {
+    display: block;
+  }
 }
 
 .celebration-heading {
@@ -1199,7 +1230,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
-  max-width: 56rem;
+  max-width: 64rem;
   margin: 0 auto;
   border: 1px solid rgba(199, 148, 46, 0.42);
   border-radius: 1.25rem;
@@ -1211,7 +1242,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 13rem;
+  min-height: 12.5rem;
   padding: 2rem;
   background: linear-gradient(155deg, var(--maroon), var(--maroon-dark));
   color: var(--gold-light);
@@ -1231,38 +1262,102 @@
 }
 
 .venue-copy {
-  padding: 2rem 1.5rem 2.25rem;
+  padding: 2rem 1.35rem 2.25rem;
   text-align: center;
 }
 
 .venue-copy h2 {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.4rem;
   color: var(--maroon);
   font: 500 clamp(1.9rem, 6.5vw, 2.85rem)/1.05 var(--serif);
 }
 
-.venue-details {
+.venue-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  width: 100%;
+  text-align: left;
+}
+
+.venue-entry {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.2rem;
+  border: 1px solid rgba(199, 148, 46, 0.34);
+  border-top: 2.5px solid var(--sindoor);
+  border-radius: 0.9rem;
+  background: rgba(251, 246, 236, 0.72);
+}
+
+.venue-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.65rem;
+  margin-bottom: 0.45rem;
+}
+
+.venue-entry-bengali {
+  color: var(--sindoor);
+  font: 600 1.02rem var(--bengali);
+}
+
+.venue-entry-date {
   display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  background: var(--ivory-soft);
+  color: var(--maroon);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.venue-entry h3 {
+  margin: 0 0 0.85rem;
+  color: var(--maroon);
+  font: 500 1.48rem/1.1 var(--serif);
+}
+
+.venue-details {
+  display: flex;
   align-items: flex-start;
-  gap: 0.65rem;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
   color: var(--sindoor);
   text-align: left;
 }
 
+.venue-details svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
 .venue-details div {
   display: grid;
-  gap: 0.2rem;
+  gap: 0.18rem;
 }
 
 .venue-details strong {
   color: var(--ink);
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   font-weight: 600;
 }
 
 .venue-details span {
   color: var(--ink-muted);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.venue-entry .text-link {
+  align-self: flex-start;
+  margin-top: auto;
 }
 
 .text-link {
@@ -1281,7 +1376,7 @@
 }
 
 .venue-pending {
-  margin: 1.25rem 0 0;
+  margin: 1.1rem 0 0;
   color: var(--ink-muted);
   font-size: 0.82rem;
 }
@@ -1292,11 +1387,11 @@
   }
 
   .venue-card {
-    grid-template-columns: 0.85fr 1.15fr;
+    grid-template-columns: 0.66fr 1.34fr;
   }
 
   .venue-art {
-    min-height: 20rem;
+    min-height: 22rem;
   }
 
   .venue-copy {
@@ -1304,8 +1399,17 @@
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
-    padding: 3rem;
+    padding: 2.5rem;
     text-align: left;
+  }
+
+  .venue-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .venue-entry {
+    padding: 1.35rem 1.25rem;
   }
 }
 
@@ -1324,17 +1428,16 @@
 .closing-alpana {
   position: absolute;
   width: min(85vw, 32rem);
-  opacity: 0.12;
+  opacity: 0.14;
   pointer-events: none;
 }
 
 .closing-conch {
   position: absolute;
-  right: 6%;
+  right: 4%;
   bottom: 2.25rem;
-  width: clamp(4.25rem, 13vw, 7rem);
-  color: var(--gold-light);
-  opacity: 0.2;
+  width: clamp(4.5rem, 15vw, 8.5rem);
+  opacity: 0.26;
   pointer-events: none;
 }
 
@@ -1424,4 +1527,49 @@
     font-size: 0.56rem;
     letter-spacing: 0.05em;
   }
+}
+
+/* ---------- 10. Background Music Toggle ---------- */
+.bg-music-player {
+  position: fixed;
+  z-index: -1;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0.001;
+  pointer-events: none;
+}
+
+.music-toggle {
+  position: fixed;
+  z-index: 30;
+  right: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid rgba(235, 208, 130, 0.55);
+  border-radius: 50%;
+  background: rgba(56, 6, 12, 0.86);
+  color: var(--gold-light);
+  box-shadow: 0 8px 20px rgba(24, 2, 5, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+.music-toggle:hover,
+.music-toggle:focus-visible {
+  background: var(--gold-light);
+  color: var(--maroon-dark);
+  transform: translateY(-1px);
+  outline: none;
 }

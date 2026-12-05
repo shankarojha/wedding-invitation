@@ -1,6 +1,7 @@
 import { Calendar } from "lucide-react";
-import { GoldBorder } from "../components/decorations/BengaliOrnaments";
 import OrnamentalDivider from "../components/decorations/OrnamentalDivider";
+import AlponaBorderEdge from "../components/svg/AlponaBorderEdge";
+import AlponaHalfBorderSvg from "../components/svg/AlponaHalfBorderSvg";
 import { formatDate, wedding } from "../data/wedding";
 
 export default function CelebrationsSection() {
@@ -10,6 +11,14 @@ export default function CelebrationsSection() {
       id="celebrations"
       aria-labelledby="celebrations-title"
     >
+      <AlponaHalfBorderSvg
+        className="celebrations-half celebrations-half--left"
+        color="rgba(199, 148, 46, 0.45)"
+      />
+      <AlponaHalfBorderSvg
+        className="celebrations-half celebrations-half--right"
+        color="rgba(199, 148, 46, 0.45)"
+      />
       <div className="celebration-heading" data-reveal>
         <p className="section-kicker">03 · শুভদিন · Save the Dates</p>
         <h2 id="celebrations-title">Celebrate with us</h2>
@@ -34,7 +43,10 @@ export default function CelebrationsSection() {
       <p className="details-pending">
         Timings and itinerary will be shared closer to the celebration.
       </p>
-      <GoldBorder className="section-bottom-border" />
+      <AlponaBorderEdge
+        className="section-bottom-border section-bottom-border--light"
+        color="rgba(180, 34, 36, 0.32)"
+      />
     </section>
   );
 }

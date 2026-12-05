@@ -1,40 +1,6 @@
-import { RotateCw } from "lucide-react";
-import { GoldBorder } from "../components/decorations/BengaliOrnaments";
+import AlponaBorderEdge from "../components/svg/AlponaBorderEdge";
 import AnimatedBengaliArt from "../components/svg/AnimatedBengaliArt";
 import { wedding } from "../data/wedding";
-
-function RitualVisual({ ritual }) {
-  if (ritual.svg === "shola") {
-    return (
-      <div className="ritual-shola-pair">
-        <div className="ritual-shola-item">
-          <AnimatedBengaliArt name="topor" className="ritual-svg-shola" />
-          <span>টোপর · Topor</span>
-        </div>
-        <div className="ritual-shola-item">
-          <AnimatedBengaliArt name="mukut" className="ritual-svg-shola" />
-          <span>মুকুট · Mukut</span>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="ritual-svg-frame">
-      <AnimatedBengaliArt
-        name={ritual.svg}
-        className="ritual-svg"
-        interactive
-      />
-      {ritual.hint && (
-        <span className="ritual-replay-hint" aria-hidden="true">
-          <RotateCw size={11} strokeWidth={1.8} />
-          {ritual.hint}
-        </span>
-      )}
-    </div>
-  );
-}
 
 export default function TraditionsSection() {
   return (
@@ -61,7 +27,9 @@ export default function TraditionsSection() {
           >
             <div className="ritual-art-wrap">
               <span className="ritual-number">{ritual.number}</span>
-              <RitualVisual ritual={ritual} />
+              <div className="ritual-svg-frame">
+                <AnimatedBengaliArt name={ritual.svg} className="ritual-svg" />
+              </div>
             </div>
             <div className="ritual-copy">
               <p className="ritual-bengali">{ritual.bengali}</p>
@@ -73,7 +41,10 @@ export default function TraditionsSection() {
         ))}
       </div>
 
-      <GoldBorder className="section-bottom-border" />
+      <AlponaBorderEdge
+        className="section-bottom-border section-bottom-border--light"
+        color="rgba(180, 34, 36, 0.32)"
+      />
     </section>
   );
 }

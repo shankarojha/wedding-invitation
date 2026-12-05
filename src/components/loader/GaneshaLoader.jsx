@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import { GoldBorder } from "../decorations/BengaliOrnaments";
+import AlponaBorderEdge from "../svg/AlponaBorderEdge";
 import { wedding } from "../../data/wedding";
 
 gsap.registerPlugin(useGSAP);
@@ -128,7 +128,7 @@ export default function GaneshaLoader({ onComplete }) {
           <span className="loader-white-medallion" aria-hidden="true" />
           <img
             className="loader-ganesha"
-            src="/images/ganesha.svg"
+            src="/images/ganesha-transparent.svg"
             alt="Lord Ganesha blessing the wedding"
             width="340"
             height="340"
@@ -144,7 +144,7 @@ export default function GaneshaLoader({ onComplete }) {
         <h1 className="loader-names">
           {wedding.couple.bride} <span>&amp;</span> {wedding.couple.groom}
         </h1>
-        <GoldBorder className="loader-separator" />
+        <AlponaBorderEdge className="loader-separator" color="var(--gold-light)" />
         <button type="button" className="loader-skip" onClick={handleSkip}>
           Continue
         </button>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 80" width="600" height="80">
+  <defs>
+    
+    <g id="scallop-unit" fill="#FFFDF8" stroke="#FFFDF8" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M 0,37 C 11,37 19,31 25,23 C 31,31 39,37 50,37" fill="none" stroke-width="3.8" />
+      
+      <path d="M 0,48 C 11,48 19,42 25,34 C 31,42 39,48 50,48" fill="none" stroke-width="3.8" />
+      
+      <line x1="25" y1="34" x2="25" y2="62" stroke-width="3.6" />
+      <circle cx="25" cy="64" r="6.5" stroke="none" />
+    </g>
+  </defs>
+
+  
+  <line x1="0" y1="11" x2="600" y2="11" stroke="#FFFDF8" stroke-width="6" />
+  <line x1="0" y1="22" x2="600" y2="22" stroke="#FFFDF8" stroke-width="3.8" />
+
+  
+  <g id="border-scallops">
+    <use href="#scallop-unit" x="0" />
+    <use href="#scallop-unit" x="50" />
+    <use href="#scallop-unit" x="100" />
+    <use href="#scallop-unit" x="150" />
+    <use href="#scallop-unit" x="200" />
+    <use href="#scallop-unit" x="250" />
+    <use href="#scallop-unit" x="300" />
+    <use href="#scallop-unit" x="350" />
+    <use href="#scallop-unit" x="400" />
+    <use href="#scallop-unit" x="450" />
+    <use href="#scallop-unit" x="500" />
+    <use href="#scallop-unit" x="550" />
+  </g>
+</svg>
